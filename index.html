@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harvest House — Hydroponic Microgreens Kits</title>
+  <meta name="description" content="Grow soil-free microgreens at home in days. Free delivery on orders ₹499+. PREPAID60 & PREPAID120 coupons with Razorpay Magic Checkout." />
+
+  <!-- Microsoft Clarity Heatmap & Session Recording -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "1026c9zf183");
+  </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1743118436375389');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1743118436375389&ev=PageView&noscript=1" />
+  </noscript>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg: #f6f4ec;
+      --ink: #17241c;
+      --muted: #4b5d52;
+      --accent: #1f6b3b;
+      --accent-dark: #154e2a;
+      --accent-ink: #ffffff;
+      --card: #ffffff;
+      --line: #d8dfd9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .announce {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 20px; background: rgba(246, 244, 236, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+    .brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--accent); background: #fff; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;
+      align-items: center; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 24px;
+    }
+    .hero img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+    h1 { margin: 8px 0 10px; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; }
+    h2 { margin: 0 0 8px; font-size: 1.5rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .pill {
+      font-size: 0.8rem; padding: 5px 10px; border-radius: 999px;
+      background: #e8f1eb; color: var(--accent); font-weight: 700; display: inline-block;
+    }
+    .pill-free { background: #1f6b3b; color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 10px; padding: 12px 18px; font-weight: 700;
+      cursor: pointer; text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; }
+    .card.featured { border: 2px solid var(--accent); }
+    .price { font-size: 1.3rem; font-weight: 800; margin-top: 4px; }
+    .ship-note { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .proof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .proof-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+    .checkout-bar {
+      margin-top: 28px; background: var(--card); border: 1.5px solid var(--accent);
+      border-radius: 14px; padding: 18px; display: flex; flex-wrap: wrap;
+      gap: 12px; align-items: center; justify-content: space-between;
+    }
+    input {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.95rem;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(23, 36, 28, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border-radius: 16px; max-width: 780px; width: 100%;
+      max-height: 92vh; overflow-y: auto; padding: 22px; position: relative;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px; background: #e8f1eb; border: 0;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .modal img.main-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; }
+    .thumbs { display: flex; gap: 8px; margin-top: 8px; }
+    .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; }
+    ul.specs { padding-left: 18px; margin: 10px 0 14px; font-size: 0.92rem; color: var(--muted); }
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+      padding: 32px 16px; border-top: 1px solid var(--line); margin-top: 32px;
+    }
+    footer img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--accent); margin-bottom: 8px; }
+    @media (max-width: 780px) {
+      .hero, .proof-grid, .modal { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">
+    🚚 FREE Delivery on orders ₹499 &amp; above (₹49 below ₹499) • Coupons: PREPAID60 &amp; PREPAID120
+  </div>
+
+  <header>
+    <a class="brand" href="#">
+      <img src="/assets/logo.jpg" alt="Harvest House logo" />
+      <span>Harvest House</span>
+    </a>
+    <a class="btn btn-ghost" href="https://wa.me/918369780511" target="_blank" rel="noopener">WhatsApp Support</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">Soil-Free Hydroponic Microgreens</span>
+        <h1>Fresh microgreens at home in days—zero soil mess.</h1>
+        <p>Start with our flagship <strong>₹599 Starter Kit</strong> with <strong>FREE delivery</strong>, or pick a trial pack or grow-light bundle. Instant checkout powered by <strong>Razorpay Magic Checkout</strong>.</p>
+        <div class="badge-row">
+          <span class="pill pill-free">FREE Delivery ₹499+</span>
+          <span class="pill">PREPAID60 / PREPAID120</span>
+          <span class="pill">COD Available</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="openProduct('starter-599')">View ₹599 Starter Kit</button>
+          <a class="btn btn-ghost" href="#kits">Compare All Kits</a>
+        </div>
+      </div>
+      <img src="/assets/hero-kit.jpg" alt="Harvest House balcony microgreens tray" />
+    </section>
+
+    <section id="kits" style="margin-top: 32px;">
+      <h2>Choose Your Kit</h2>
+      <p style="color:var(--muted); margin-top:0;">Tap any kit to open its full product page, real grow photos, and nutrition details.</p>
+      <div class="grid" id="kit-grid"></div>
+    </section>
+
+    <section class="checkout-bar" aria-label="Checkout">
+      <div>
+        <strong id="selected-label">Selected: Starter Kit — ₹599 (FREE Delivery)</strong>
+        <div style="color: var(--muted); font-size: 0.9rem;">Enter PREPAID60 or PREPAID120 below, or apply inside Razorpay Magic Checkout.</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <input id="coupon-input" type="text" placeholder="PREPAID60 / PREPAID120" />
+        <button id="pay-btn" class="btn btn-primary" type="button" onclick="startMagicCheckout()">Pay with Magic Checkout</button>
+      </div>
+    </section>
+
+    <section style="margin-top: 34px;">
+      <h2>Indoor Grow-Light Setup &amp; Real Kitchen Harvests</h2>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 12px;">
+        <img src="/assets/trays-mesh.jpg" alt="Dual trays under grow light" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; border:1px solid var(--line);" />
+        <div class="card" style="cursor:default;">
+          <strong>Real Home Grows—No Stock Photos</strong>
+          <p>Every tray and harvest photo on this page comes straight from real Harvest House setups. Questions? Message us on WhatsApp at <strong>8369780511</strong> or email <code>info@harvesthouse.in</code>.</p>
+        </div>
+      </div>
+      <div class="proof-grid">
+        <img src="/assets/customer-1.jpg" alt="Microgreens served on toast" />
+        <img src="/assets/customer-2.jpg" alt="Close-up fresh harvest tray" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="closeProduct()" aria-label="Close">×</button>
+      <div>
+        <img id="modal-main-img" class="main-img" src="" alt="" />
+        <div class="thumbs" id="modal-thumbs"></div>
+      </div>
+      <div>
+        <span class="pill pill-free" id="modal-ship-badge">FREE Delivery</span>
+        <h2 id="modal-title" style="margin-top:8px;"></h2>
+        <div class="price" id="modal-price"></div>
+        <p id="modal-desc" style="color:var(--muted); margin:8px 0;"></p>
+        <ul class="specs" id="modal-specs"></ul>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn btn-primary" type="button" id="modal-buy-btn">Buy Now with Magic Checkout</button>
+          <button class="btn btn-ghost" type="button" onclick="closeProduct()">Continue Browsing</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="/assets/logo.jpg" alt="Harvest House logo" /><br />
+    <strong>Harvest House</strong> • <code>harvesthouse.in</code> • WhatsApp: 8369780511 • Email: info@harvesthouse.in
+  </footer>
+
+  <script>
+    const RAZORPAY_KEY_ID = "rzp_live_bHIkVBXFVWDwBZ";
+    const FREE_DELIVERY_THRESHOLD = 499;
+    const STANDARD_SHIPPING_INR = 49;
+
+    const PRODUCTS = [
+      {
+        id: "trial-99",
+        name: "Trial Pack",
+        priceInr: 99,
+        featured: false,
+        img: "/assets/kit-99.jpg",
+        gallery: ["/assets/kit-99.jpg", "/assets/customer-1.jpg", "/assets/customer-2.jpg"],
+        short: "Mustard, fenugreek & ragi (30g each).",
+        desc: "A low-risk introduction to soil-free home microgreens using high-germination Indian classics.",
+        specs: [
+          "30g Mustard, 30g Fenugreek, 30g Ragi",
+          "Harvest ready in ~7 days on a windowsill",
+          "Delivery: ₹49 (Free on orders ₹499+)"
+        ]
+      },
+      {
+        id: "plus-199",
+        name: "Plus Pack",
+        priceInr: 199,
+        featured: false,
+        img: "/assets/kit-199.jpg",
+        gallery: ["/assets/kit-199.jpg", "/assets/customer-1.jpg", "/assets/hero-kit.jpg"],
+        short: "Adds 15g broccoli to the core trio.",
+        desc: "Upgrade your daily nutrition with sulforaphane-rich broccoli alongside the core seed trio.",
+        specs: [
+          "Mustard, Fenugreek, Ragi (30g each) + 15g Broccoli",
+          "Crisp, peppery flavor great for toast & salads",
+          "Delivery: ₹49 (Free on orders ₹499+)"
+        ]
+      },
+      {
+        id: "starter-599",
+        name: "Starter Kit",
+        priceInr: 599,
+        featured: true,
+        img: "/assets/kit-599.jpg",
+        gallery: ["/assets/kit-599.jpg", "/assets/hero-kit.jpg", "/assets/customer-1.jpg", "/assets/customer-2.jpg"],
+        short: "Core 4 doubled + radish, sunflower, cocopeat, mister & guide.",
+        desc: "Our flagship all-in-one setup. Everything needed to grow dense, nutritious trays on your kitchen counter.",
+        specs: [
+          "Doubled core 4 + Pink Radish & Sunflower seeds",
+          "Includes cocopeat, mist spray bottle & growing guide",
+          "FREE Delivery included (₹499+ order)"
+        ]
+      },
+      {
+        id: "3month-999",
+        name: "3-Month Kit",
+        priceInr: 999,
+        featured: false,
+        img: "/assets/kit-999.jpg",
+        gallery: ["/assets/kit-999.jpg", "/assets/trays-mesh.jpg", "/assets/customer-2.jpg"],
+        short: "Adds onion, red amaranthus & 2 mesh trays.",
+        desc: "Consistent weekly harvests for 3 months with reusable hydroponic mesh trays.",
+        specs: [
+          "8 seed varieties including Onion & Red Amaranthus",
+          "2 reusable hydroponic mesh trays",
+          "FREE Delivery included (₹499+ order)"
+        ]
+      },
+      {
+        id: "pro-1799",
+        name: "Pro Grow Kit",
+        priceInr: 1799,
+        featured: false,
+        img: "/assets/kit-1799.jpg",
+        gallery: ["/assets/kit-1799.jpg", "/assets/trays-mesh.jpg", "/assets/kit-999.jpg"],
+        short: "Complete 3-month setup with grow lights.",
+        desc: "Grow lush microgreens anywhere indoors—even in low-light apartments—with our dual-arm LED grow light setup.",
+        specs: [
+          "Full 3-month multi-variety seed & tray kit",
+          "Includes dual-arm indoor LED grow lights",
+          "FREE Delivery included (₹499+ order)"
+        ]
+      }
+    ];
+
+    let currentKit = PRODUCTS.find(p => p.id === "starter-599");
+
+    function getShipping(amount) {
+      return amount >= FREE_DELIVERY_THRESHOLD ? 0 : STANDARD_SHIPPING_INR;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("kit-grid");
+      grid.innerHTML = PRODUCTS.map(p => {
+        const ship = getShipping(p.priceInr);
+        return `
+          <article class="card ${p.featured ? "featured" : ""}" onclick="openProduct('${p.id}')">
+            <div>
+              <img src="${p.img}" alt="${p.name}" />
+              <div style="margin-top:8px;">
+                ${p.featured ? '<span class="pill pill-free">Most Popular</span>' : ''}
+                <div><strong>${p.name}</strong></div>
+                <div class="price">₹${p.priceInr.toLocaleString("en-IN")}</div>
+                <div class="ship-note">${ship === 0 ? "FREE Delivery" : "+₹49 delivery"}</div>
+              </div>
+              <p style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;">${p.short}</p>
+            </div>
+            <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" type="button">View Details &amp; Buy</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateSelectedLabel() {
+      const ship = getShipping(currentKit.priceInr);
+      const shipText = ship === 0 ? "FREE Delivery" : `+₹${ship} shipping`;
+      document.getElementById("selected-label").textContent =
+        `Selected: ${currentKit.name} — ₹${currentKit.priceInr.toLocaleString("en-IN")} (${shipText})`;
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      currentKit = p;
+      updateSelectedLabel();
+
+      const ship = getShipping(p.priceInr);
+      document.getElementById("modal-main-img").src = p.img;
+      document.getElementById("modal-main-img").alt = p.name;
+      document.getElementById("modal-ship-badge").textContent = ship === 0 ? "FREE Delivery" : "₹49 Delivery (Free on ₹499+)";
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-price").textContent = `₹${p.priceInr.toLocaleString("en-IN")}`;
+      document.getElementById("modal-desc").textContent = p.desc;
+      document.getElementById("modal-specs").innerHTML = p.specs.map(s => `<li>${s}</li>`).join("");
+
+      document.getElementById("modal-thumbs").innerHTML = p.gallery.map(src =>
+        `<img src="${src}" alt="${p.name} preview" onclick="document.getElementById('modal-main-img').src='${src}'" />`
+      ).join("");
+
+      document.getElementById("modal-buy-btn").onclick = function() {
+        closeProduct();
+        startMagicCheckout();
+      };
+
+      document.getElementById("product-modal").classList.add("open");
+      if (window.clarity) window.clarity("event", `view_product_${p.id}`);
+      if (window.fbq) window.fbq("track", "ViewContent", { content_name: p.name, value: p.priceInr, currency: "INR" });
+    }
+
+    function closeProduct() {
+      document.getElementById("product-modal").classList.remove("open");
+    }
+
+    function startMagicCheckout() {
+      const coupon = document.getElementById("coupon-input").value.trim().toUpperCase();
+      let discountInr = 0;
+      if (coupon === "PREPAID60") discountInr = 60;
+      if (coupon === "PREPAID120") discountInr = 120;
+
+      const shippingInr = getShipping(currentKit.priceInr);
+      const totalInr = Math.max(1, currentKit.priceInr + shippingInr - discountInr);
+
+      if (window.clarity) window.clarity("event", `checkout_start_${currentKit.id}`);
+      if (window.fbq) window.fbq("track", "InitiateCheckout", { content_name: currentKit.name, value: totalInr, currency: "INR" });
+
+      const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: totalInr * 100,
+        currency: "INR",
+        name: "Harvest House",
+        description: `${currentKit.name}${coupon ? " (" + coupon + ")" : ""}`,
+        one_click_checkout: true,
+        notes: {
+          kit: currentKit.name,
+          shipping_inr: String(shippingInr),
+          coupon: coupon || "NONE"
+        },
+        handler: async function (response) {
+          if (window.fbq) window.fbq("track", "Purchase", { content_name: currentKit.name, value: totalInr, currency: "INR" });
+          try {
+            await fetch("/api/orders/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                kit: currentKit.name,
+                coupon,
+                shipping_inr: shippingInr,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id || null,
+                razorpay_signature: response.razorpay_signature || null
+              })
+            });
+          } catch (_) {}
+          alert(`Order received! Payment ID: ${response.razorpay_payment_id}`);
+        }
+      };
+
+      new window.Razorpay(options).open();
+    }
+
+    renderGrid();
+    updateSelectedLabel();
+  </script>
+</body>
+</html>
