@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Harvest House — Hydroponic Microgreens Kits</title>
-  <meta name="description" content="Grow soil-free microgreens at home in days. Free delivery on orders ₹499+. PREPAID60 & PREPAID120 coupons with Razorpay Magic Checkout." />
+  <meta name="description" content="Grow soil-free microgreens at home in days. Free delivery on orders ₹499+. PREPAID60 & PREPAID120 coupons with Razorpay Magic Checkout and COD via WhatsApp." />
 
   <!-- Microsoft Clarity Heatmap & Session Recording -->
   <script type="text/javascript">
@@ -93,6 +93,7 @@
     .btn-primary { background: var(--accent); color: var(--accent-ink); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -144,7 +145,7 @@
 </head>
 <body>
   <div class="announce">
-    🚚 FREE Delivery on orders ₹499 &amp; above (₹49 below ₹499) • Coupons: PREPAID60 &amp; PREPAID120
+    🚚 FREE Delivery on orders ₹499 &amp; above (₹49 below ₹499) • Coupons: PREPAID60 &amp; PREPAID120 • COD via WhatsApp
   </div>
 
   <header>
@@ -160,7 +161,7 @@
       <div>
         <span class="pill">Soil-Free Hydroponic Microgreens</span>
         <h1>Fresh microgreens at home in days—zero soil mess.</h1>
-        <p>Start with our flagship <strong>₹599 Starter Kit</strong> with <strong>FREE delivery</strong>, or pick a trial pack or grow-light bundle. Instant checkout powered by <strong>Razorpay Magic Checkout</strong>.</p>
+        <p>Start with our flagship <strong>₹599 Starter Kit</strong> with <strong>FREE delivery</strong>, or pick a trial pack or grow-light bundle. Instant checkout powered by <strong>Razorpay Magic Checkout</strong>, plus <strong>COD via WhatsApp</strong>.</p>
         <div class="badge-row">
           <span class="pill pill-free">FREE Delivery ₹499+</span>
           <span class="pill">PREPAID60 / PREPAID120</span>
@@ -183,11 +184,12 @@
     <section class="checkout-bar" aria-label="Checkout">
       <div>
         <strong id="selected-label">Selected: Starter Kit — ₹599 (FREE Delivery)</strong>
-        <div style="color: var(--muted); font-size: 0.9rem;">Enter PREPAID60 or PREPAID120 below, or apply inside Razorpay Magic Checkout.</div>
+        <div style="color: var(--muted); font-size: 0.9rem;">Enter PREPAID60 or PREPAID120 for prepaid Magic Checkout, or book Cash on Delivery on WhatsApp.</div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
         <input id="coupon-input" type="text" placeholder="PREPAID60 / PREPAID120" />
         <button id="pay-btn" class="btn btn-primary" type="button" onclick="startMagicCheckout()">Pay with Magic Checkout</button>
+        <button id="cod-btn" class="btn btn-ghost" type="button" onclick="startCodOrder()">COD via WhatsApp</button>
       </div>
     </section>
 
@@ -223,6 +225,7 @@
         <ul class="specs" id="modal-specs"></ul>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button class="btn btn-primary" type="button" id="modal-buy-btn">Buy Now with Magic Checkout</button>
+          <button class="btn btn-ghost" type="button" id="modal-cod-btn">COD via WhatsApp</button>
           <button class="btn btn-ghost" type="button" onclick="closeProduct()">Continue Browsing</button>
         </div>
       </div>
@@ -376,6 +379,11 @@
         startMagicCheckout();
       };
 
+      document.getElementById("modal-cod-btn").onclick = function() {
+        closeProduct();
+        startCodOrder();
+      };
+
       document.getElementById("product-modal").classList.add("open");
       if (window.clarity) window.clarity("event", `view_product_${p.id}`);
       if (window.fbq) window.fbq("track", "ViewContent", { content_name: p.name, value: p.priceInr, currency: "INR" });
@@ -383,6 +391,17 @@
 
     function closeProduct() {
       document.getElementById("product-modal").classList.remove("open");
+    }
+
+    function startCodOrder() {
+      const shippingInr = getShipping(currentKit.priceInr);
+      const totalInr = currentKit.priceInr + shippingInr;
+      const text = encodeURIComponent(
+        `Hi Harvest House, I want COD for ${currentKit.name} (₹${currentKit.priceInr} + ₹${shippingInr} delivery = ₹${totalInr}). Pincode & address: `
+      );
+      if (window.clarity) window.clarity("event", `cod_whatsapp_${currentKit.id}`);
+      if (window.fbq) window.fbq("track", "AddToCart", { content_name: currentKit.name, value: totalInr, currency: "INR" });
+      window.open(`https://wa.me/918369780511?text=${text}`, "_blank", "noopener");
     }
 
     function startMagicCheckout() {
